@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <!-- 🚨 Google Analytics (GA4) - Tourmaker 통합 관리 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JLH9GD9SVR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-JLH9GD9SVR');
+    </script>
+    <!-- // Google Analytics 끝 -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 강원대학교 도계 캠퍼스: Singapore Smart Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: #f0fdfa; color: #0f172a; }
+        
+        /* Hero Background - Singapore Supertree Grove */
+        .hero-bg-sg { 
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(13, 148, 136, 0.7)), url('https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=2552&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        } 
+        
+        /* Interactive Elements */
+        .nav-link { transition: all 0.3s; }
+        .nav-link:hover, .nav-link.active { color: #0d9488; border-bottom-color: #0d9488; }
+        
+        .tab-btn { transition: all 0.3s; }
+        .tab-btn.active { background-color: #0f766e; color: white; border-color: #0f766e; }
+        
+        /* Timeline Styling */
+        .timeline-item::before { content: ''; position: absolute; left: 11px; top: 12px; bottom: -12px; width: 2px; background-color: #cbd5e1; }
+        .timeline-item:last-child::before { display: none; }
+        
+        html { scroll-behavior: smooth; }
+        .hover-zoom { transition: transform 0.3s ease; }
+        .hover-zoom:hover { transform: scale(1.02); }
+
+        /* Play Button Overlay for Thumbnails */
+        .play-overlay {
+            background: rgba(0, 0, 0, 0.4);
+            transition: all 0.3s;
+        }
+        .group:hover .play-overlay {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        .play-icon {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .group:hover .play-icon {
+            transform: scale(1.2);
+        }
+
+        /* Note Pad Style */
+        .notepad {
+            background-color: #fef9c3;
+            background-image: linear-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 100% 2rem;
+            line-height: 2rem;
+            font-family: 'Noto Sans KR', sans-serif;
+            border-left: 4px solid #0d9488;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+        }
+        .notepad:focus {
+            outline: none;
+            background-color: #fef08a;
+        }
+    </style>
+</head>
+<body class="antialiased bg-slate-50">
+
+    <!-- Header / Navigation -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Tourmaker Logo & D-Day -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker Logo" class="h-8 w-auto">
+                    <!-- D-Day Counter Badge -->
+                    <div id="d-day-badge" class="bg-teal-600 text-white text-xs font-bold px-2 py-1 rounded-full shadow-md animate-pulse">
+                        Calculating...
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <a href="#mynote" class="text-teal-600 font-bold text-sm mr-2"><i class="fa-solid fa-pen-to-square"></i> MY노트</a>
+                </div>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4 text-sm font-medium">
+                        <a href="#home"        class="nav-link px-3 py-2 border-b-2 border-transparent active">소개</a>
+                        <a href="#highlight"   class="nav-link px-3 py-2 border-b-2 border-transparent">핵심 탐방</a>
+                        <a href="#academic"    class="nav-link px-3 py-2 border-b-2 border-transparent">대학&기업</a>
+                        <a href="#attractions" class="nav-link px-3 py-2 border-b-2 border-transparent">명소영상</a>
+                        <a href="#timeline"    class="nav-link px-3 py-2 border-b-2 border-transparent">일정</a>
+                        <a href="#pretravel"   class="nav-link px-3 py-2 border-b-2 border-transparent text-red-600 font-bold">출발/체크</a>
+                        <a href="#mynote"      class="nav-link px-3 py-2 border-b-2 border-transparent text-teal-600 font-bold"><i class="fa-solid fa-pen-to-square"></i> MY 노트</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <!-- Mobile Secondary Nav -->
+        <div class="md:hidden overflow-x-auto whitespace-nowrap bg-slate-50 border-b border-slate-200">
+            <div class="flex px-4 py-2 space-x-4 text-xs font-medium text-slate-600">
+                <a href="#home" class="block">홈</a>
+                <a href="#highlight" class="block">핵심</a>
+                <a href="#timeline" class="block">일정</a>
+                <a href="#pretravel" class="block text-red-600 font-bold">준비</a>
+                <a href="#mynote" class="block text-teal-600 font-bold">★MY노트</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-bg-sg text-white text-center flex items-center justify-center min-h-[85vh] relative">
+            <div class="container mx-auto px-4 z-10">
+                <p class="text-xl font-semibold text-teal-300 mb-2 tracking-wide">2026 강원대학교 도계 캠퍼스</p>
+                <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight drop-shadow-lg">
+                    아시아 혁신의 중심,<br>싱가포르를 만나다
+                </h1>
+                
+                <div class="inline-block bg-white/95 p-4 rounded-xl shadow-lg mb-8">
+                     <!-- 강원대학교 로고 (외부 링크 사용) -->
+                    <img src="https://wwwk.kangwon.ac.kr/site/www/images/common/logo.png" alt="강원대학교 로고" class="h-12 w-auto">
+                </div>
+
+                <div class="mt-4 max-w-3xl mx-auto bg-slate-900/60 backdrop-blur-sm p-6 rounded-xl border border-teal-500/30">
+                    <h2 class="text-2xl font-bold mb-3">Global Tech & Green Innovation</h2>
+                    <p class="text-lg text-slate-200">
+                        <span class="text-yellow-400 font-bold">NUS(싱가폴 국립대)</span> 탐방, 
+                        <span class="text-teal-300 font-bold">Autodesk</span> 기업 방문, 
+                        그리고 <span class="text-green-400 font-bold">가든스 바이 더 베이</span>까지.<br>
+                        미래 기술과 자연이 공존하는 스마트 시티를 경험합니다.
+                    </p>
+                </div>
+                
+                <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4 text-lg font-bold">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-lg">
+                        🗓️ 2026.02.19 (목) ~ 02.23 (월)
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-lg">
+                        📍 싱가포르 (Singapore)
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Highlights Section -->
+        <section id="highlight" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <span class="text-teal-600 font-bold tracking-wider uppercase">Key Highlights</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">글로벌 패스파인더 3대 핵심 경험</h2>
+                </div>
+                <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
+                      <!-- Card 1 -->
+                      <div class="bg-slate-50 border border-slate-100 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow flex flex-col">
+                        <div class="bg-orange-100 w-14 h-14 rounded-full flex items-center justify-center mb-6 text-2xl">🎓</div>
+                        <h3 class="text-2xl font-bold mb-3 text-slate-800">NUS Campus Tour</h3>
+                        <p class="text-slate-600 flex-grow mb-4">
+                            아시아 1위 대학, <strong>싱가포르 국립대학교(NUS)</strong> 재학생과 함께하는 캠퍼스 투어를 통해 글로벌 인재들의 열정을 직접 느낍니다.
+                        </p>
+                        <ul class="text-sm space-y-2 text-slate-700 font-medium bg-white p-4 rounded-lg border">
+                            <li>✔️ QS 아시아 대학 랭킹 1위</li>
+                            <li>✔️ 재학생 가이드 캠퍼스 투어</li>
+                        </ul>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="bg-slate-50 border border-slate-100 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow flex flex-col">
+                        <div class="bg-blue-100 w-14 h-14 rounded-full flex items-center justify-center mb-6 text-2xl">💻</div>
+                        <h3 class="text-2xl font-bold mb-3 text-slate-800">Autodesk Visit</h3>
+                        <p class="text-slate-600 flex-grow mb-4">
+                            건축, 엔지니어링, 건설 소프트웨어의 글로벌 리더 <strong>Autodesk</strong>를 방문하여 디지털 트윈과 AI 기반 설계의 미래를 확인합니다.
+                        </p>
+                        <ul class="text-sm space-y-2 text-slate-700 font-medium bg-white p-4 rounded-lg border">
+                            <li>✔️ Future of Making 체험</li>
+                            <li>✔️ 글로벌 IT 기업 현장 견학</li>
+                        </ul>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="bg-slate-900 text-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow flex flex-col relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-teal-500 rounded-full blur-3xl opacity-20 -mr-16 -mt-16"></div>
+                        <div class="bg-slate-700 w-14 h-14 rounded-full flex items-center justify-center mb-6 text-2xl">🌿</div>
+                        <h3 class="text-2xl font-bold mb-3">City in a Garden</h3>
+                        <p class="text-slate-300 flex-grow mb-4">
+                            가든스 바이 더 베이, 버드 파라다이스 등 자연과 도시가 완벽하게 조화를 이룬 <strong>싱가포르의 생태 혁신</strong>을 탐방합니다.
+                        </p>
+                        <ul class="text-sm space-y-2 text-slate-200 font-medium bg-slate-800 p-4 rounded-lg border border-slate-600">
+                            <li>✔️ 2023 신규 개장 Bird Paradise</li>
+                            <li>✔️ 센토사 루지 & 케이블카 액티비티</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Academic & Corporate Visit -->
+        <section id="academic" class="py-20 bg-slate-50 border-y">
+            <div class="container mx-auto px-4">
+                <div class="max-w-6xl mx-auto space-y-24">
+                    
+                    <!-- NUS Section -->
+                    <div class="grid lg:grid-cols-2 gap-10 items-center">
+                        <div class="order-2 lg:order-1">
+                            <div class="inline-block bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-bold mb-4">Academic Visit</div>
+                            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">싱가포르 국립대학교 (NUS)</h2>
+                            <p class="text-lg text-slate-600 mb-6">
+                                세계적인 명문 대학 NUS의 혁신적인 교육 환경과 캠퍼스 라이프를 탐방합니다. 재학생 도슨트 투어를 통해 실질적인 유학/교환학생 정보를 얻을 수 있습니다.
+                            </p>
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-slate-800 mb-1">🌏 Global Top Tier</h4>
+                                    <p class="text-sm text-slate-500">QS 세계 대학 랭킹 상위권, 아시아 교육의 허브</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-slate-800 mb-1">🚶 Student Tour</h4>
+                                    <p class="text-sm text-slate-500">재학생이 직접 안내하는 생생한 캠퍼스 투어 ($200 상당)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-1 lg:order-2">
+                             <!-- NUS Video -->
+                             <div class="bg-white p-3 rounded-2xl shadow-xl border border-slate-200">
+                                <div class="relative aspect-video rounded-xl overflow-hidden bg-slate-900 cursor-pointer group" onclick="playVideo(this, 'DYhF88rJjlw')">
+                                    <img src="https://img.youtube.com/vi/DYhF88rJjlw/maxresdefault.jpg" alt="NUS Video Thumbnail" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity">
+                                    <div class="absolute inset-0 flex items-center justify-center play-overlay">
+                                        <div class="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border-2 border-white play-icon">
+                                            <span class="text-white text-4xl ml-2">▶</span>
+                                        </div>
+                                    </div>
+                                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/90 to-transparent">
+                                        <p class="text-white font-bold text-xl">The #1 University in Asia: NUS</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Autodesk Section -->
+                    <div class="grid lg:grid-cols-2 gap-10 items-center">
+                        <div>
+                             <!-- Autodesk Video (Generic/Meetup) -->
+                             <div class="bg-white p-3 rounded-2xl shadow-xl border border-slate-200">
+                                <div class="relative aspect-video rounded-xl overflow-hidden bg-slate-900 cursor-pointer group" onclick="playVideo(this, 'akCSOHIpCr0')">
+                                    <img src="https://img.youtube.com/vi/akCSOHIpCr0/maxresdefault.jpg" alt="Autodesk Singapore Thumbnail" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity">
+                                    <div class="absolute inset-0 flex items-center justify-center play-overlay">
+                                        <div class="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border-2 border-white play-icon">
+                                            <span class="text-white text-4xl ml-2">▶</span>
+                                        </div>
+                                    </div>
+                                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/90 to-transparent">
+                                        <p class="text-white font-bold text-xl">Autodesk: The Future of Making</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-bold mb-4">Corporate Visit</div>
+                            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">오토데스크 (Autodesk)</h2>
+                            <p class="text-lg text-slate-600 mb-6">
+                                <strong>"세상을 실제로 만들게 해주는 기업"</strong><br>
+                                집, 다리, 자동차, 스마트폰, 영화까지. 현실 세계와 가상 세계를 설계하는 글로벌 표준, Autodesk를 방문합니다.
+                            </p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="flex-shrink-0 w-8 h-8 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center font-bold mr-3">1</span>
+                                    <div><strong class="block text-slate-900">건축·토목 (AEC)</strong><span class="text-sm text-slate-600">전 세계 빌딩과 도시 설계의 표준 (AutoCAD, Revit)</span></div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="flex-shrink-0 w-8 h-8 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center font-bold mr-3">2</span>
+                                    <div><strong class="block text-slate-900">제조·산업</strong><span class="text-sm text-slate-600">자동차, 항공기, 반도체 설계의 필수 도구</span></div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="flex-shrink-0 w-8 h-8 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center font-bold mr-3">3</span>
+                                    <div><strong class="block text-slate-900">콘텐츠 산업</strong><span class="text-sm text-slate-600">헐리우드 영화, 게임 CG/VFX의 완성 (Maya, 3ds Max)</span></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Attractions Video Section -->
+        <section id="attractions" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <span class="text-green-600 font-bold tracking-wider uppercase">Experience Singapore</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">싱가포르 핵심 명소 미리보기</h2>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                    <!-- Singapore City 4K -->
+                    <div class="space-y-4">
+                        <div class="bg-slate-900 rounded-2xl overflow-hidden shadow-lg relative group aspect-video cursor-pointer" onclick="playVideo(this, 'sbPYCIXoD_Y')">
+                            <img src="https://img.youtube.com/vi/sbPYCIXoD_Y/maxresdefault.jpg" alt="Singapore City" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity">
+                            <div class="absolute inset-0 flex items-center justify-center play-overlay">
+                                <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border-2 border-white play-icon">
+                                    <span class="text-white text-3xl ml-1">▶</span>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent">
+                                <h3 class="text-white font-bold text-lg">🇸🇬 Singapore Cinematic 4K</h3>
+                                <p class="text-slate-300 text-sm">마리나베이, 가든스바이더베이 도보 여행</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bird Paradise -->
+                    <div class="space-y-4">
+                        <div class="bg-slate-900 rounded-2xl overflow-hidden shadow-lg relative group aspect-video cursor-pointer" onclick="playVideo(this, '2R1TKDd_cj8')">
+                            <img src="https://img.youtube.com/vi/2R1TKDd_cj8/maxresdefault.jpg" alt="Bird Paradise" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity">
+                            <div class="absolute inset-0 flex items-center justify-center play-overlay">
+                                <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border-2 border-white play-icon">
+                                    <span class="text-white text-3xl ml-1">▶</span>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent">
+                                <h3 class="text-white font-bold text-lg">🦜 Bird Paradise (New 2023)</h3>
+                                <p class="text-slate-300 text-sm">아시아 최대 조류 공원 하이라이트</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="timeline" class="py-20 bg-slate-50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-2">3박 5일 공식 일정</h2>
+                <p class="text-center text-slate-500 text-sm mb-10">※ 현지 사정 및 날씨에 의하여 변경될 수 있습니다.</p>
+                
+                <!-- Tab Navigation -->
+                <div class="max-w-5xl mx-auto bg-white rounded-t-2xl shadow-sm border-b overflow-hidden flex flex-wrap">
+                    <button class="tab-btn active flex-1 py-4 font-bold text-sm md:text-base border-b-4 border-transparent hover:bg-slate-50 transition-colors" data-tab="day1">DAY 1 (목)</button>
+                    <button class="tab-btn flex-1 py-4 font-bold text-sm md:text-base border-b-4 border-transparent hover:bg-slate-50 transition-colors" data-tab="day2">DAY 2 (금)</button>
+                    <button class="tab-btn flex-1 py-4 font-bold text-sm md:text-base border-b-4 border-transparent hover:bg-slate-50 transition-colors text-blue-700" data-tab="day3">DAY 3 (토)</button>
+                    <button class="tab-btn flex-1 py-4 font-bold text-sm md:text-base border-b-4 border-transparent hover:bg-slate-50 transition-colors text-orange-700" data-tab="day4">DAY 4 (일)</button>
+                    <button class="tab-btn flex-1 py-4 font-bold text-sm md:text-base border-b-4 border-transparent hover:bg-slate-50 transition-colors" data-tab="day5">DAY 5 (월)</button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="max-w-5xl mx-auto bg-white rounded-b-2xl shadow-xl p-8 md:p-12 min-h-[400px] border border-slate-100">
+                    <div id="tabs-content">
+                        <!-- JS renders content here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pre-Travel Guide -->
+        <section id="pretravel" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-5xl mx-auto mb-12 text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-3">출발 가이드 & 필수 체크</h2>
+                </div>
+
+                <!-- Meeting Info -->
+                <div class="max-w-4xl mx-auto bg-teal-50 border-2 border-teal-200 rounded-2xl p-8 mb-12 shadow-lg flex flex-col md:flex-row gap-8">
+                    <div class="flex-shrink-0 flex items-start justify-center md:justify-start">
+                        <div class="bg-teal-100 p-4 rounded-full">
+                            <span class="text-4xl">✈️</span>
+                        </div>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-2xl font-bold text-teal-800 mb-2 text-center md:text-left">공항 집합 및 출국 안내</h3>
+                        <p class="text-slate-700 mb-6 text-center md:text-left">여권 유효기간(6개월 이상)을 반드시 확인해주세요.</p>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="space-y-4">
+                                <div class="bg-white p-4 rounded-lg border border-teal-100 shadow-sm">
+                                    <p class="text-xs text-slate-500 font-bold uppercase">Meeting Time</p>
+                                    <p class="text-xl font-black text-slate-800">2026.02.19 (목) 13:20</p>
+                                    <p class="text-sm text-red-600 font-medium">*출발 3시간 전 집합</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg border border-teal-100 shadow-sm">
+                                    <p class="text-xs text-slate-500 font-bold uppercase">Flight</p>
+                                    <p class="text-lg font-bold text-slate-800">아시아나항공 OZ751</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-teal-100 shadow-sm flex flex-col justify-center">
+                                <p class="text-xs text-slate-500 font-bold uppercase mb-2">Location</p>
+                                <p class="text-lg font-bold text-slate-800">인천공항 제1터미널</p>
+                                <p class="text-sm text-slate-600">A~C 카운터 부근 (추후 공지)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Cards -->
+                <div class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Arrival Card -->
+                    <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-md transition-shadow">
+                        <h3 class="text-lg font-bold mb-3 flex items-center text-red-600">
+                            📝 SG 입국신고서 (필수)
+                        </h3>
+                        <p class="text-sm text-slate-600 mb-2">입국 3일 전부터 작성 가능 (무료)</p>
+                        <ul class="list-disc list-inside text-sm text-slate-700 space-y-2">
+                            <li>모바일 작성 권장</li>
+                            <li>작성 후 바코드 캡처 필수</li>
+                            <li class="pt-1"><a href="https://eservices.ica.gov.sg/sgarrivalcard" target="_blank" class="text-red-600 font-bold underline">🔗 SG Arrival Card 작성하기</a></li>
+                        </ul>
+                    </div>
+                    <!-- Weather/Clothing -->
+                    <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-md transition-shadow">
+                        <h3 class="text-lg font-bold mb-3 flex items-center text-slate-800">
+                            🌦️ 날씨 & 옷차림
+                        </h3>
+                        <p class="text-sm text-slate-600 mb-2">고온 다습 (24℃ ~ 31℃)</p>
+                        <ul class="list-disc list-inside text-sm text-slate-700 space-y-1">
+                            <li><strong>여름 복장:</strong> 통기성 좋은 옷</li>
+                            <li><strong>실내:</strong> 에어컨 대비 얇은 겉옷 필수</li>
+                            <li><strong>우산:</strong> 스콜성 비 대비 (우산/우비)</li>
+                        </ul>
+                    </div>
+                    <!-- Voltage/Adapter -->
+                    <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-md transition-shadow">
+                        <h3 class="text-lg font-bold mb-3 flex items-center text-blue-800">
+                            🔌 전압 & 어댑터
+                        </h3>
+                        <div class="flex items-center gap-4">
+                            <span class="text-4xl">🇬🇧</span>
+                            <div class="text-sm text-slate-700">
+                                <p><strong>230V, 50Hz</strong></p>
+                                <p>3핀 사각형 (영국식 Type G)</p>
+                                <p class="text-slate-500 text-xs">*멀티 어댑터 필수 지참</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personal Assistant Section -->
+        <section id="personal-assistant" class="py-20 bg-slate-50 border-t">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4"><i class="fa-solid fa-user-astronaut text-teal-600"></i> 나만의 여행 비서</h2>
+                
+                <div class="grid md:grid-cols-2 gap-10 max-w-6xl mx-auto mt-10">
+                    <!-- 1. Smart Checklist -->
+                    <div id="checklist" class="bg-white p-6 rounded-2xl shadow-lg border border-slate-200">
+                        <h3 class="text-xl font-bold mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-green-600"></i> 준비물 체크리스트
+                        </h3>
+                        <p class="text-sm text-slate-500 mb-6 border-b pb-4">싱가포르 여행 필수 아이템을 확인하세요.</p>
+                        <div id="checklist-container" class="space-y-3 h-[400px] overflow-y-auto pr-2">
+                            <!-- JS generates items -->
+                        </div>
+                        <div class="mt-6 text-center">
+                            <button onclick="resetChecklist()" class="text-xs text-slate-400 underline hover:text-slate-600">체크리스트 초기화</button>
+                        </div>
+                    </div>
+
+                    <!-- 2. My Yellow Note -->
+                    <div id="mynote" class="flex flex-col">
+                        <h3 class="text-xl font-bold mb-4 flex items-center gap-2 px-2">
+                            <i class="fa-solid fa-pen-to-square text-teal-600"></i> MY 노트
+                        </h3>
+                        <div class="relative flex-grow">
+                            <textarea id="travel-memo" 
+                                class="notepad w-full h-[480px] p-6 text-lg text-slate-800 resize-none rounded-lg"
+                                placeholder="여권번호, 호텔 주소, 인솔자 연락처 등을 적어두세요.&#10;인터넷이 안 터져도 내용은 자동 저장됩니다."></textarea>
+                            <div id="save-status" class="absolute bottom-4 right-4 text-xs text-slate-500 bg-white/50 px-2 py-1 rounded">
+                                자동 저장 대기중...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency Contact -->
+        <section id="emergency" class="py-20 bg-slate-100">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-2xl font-bold mb-8">비상 연락망</h2>
+                <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h4 class="font-bold text-red-600 mb-2">싱가포르 긴급</h4>
+                        <p class="text-slate-700">경찰 <strong>999</strong> / 구급 <strong>995</strong></p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border-2 border-yellow-400 flex flex-col items-center justify-center">
+                        <h4 class="font-bold text-slate-900 mb-2">투어메이커 (총괄)</h4>
+                        <div class="text-center">
+                            <p class="font-medium text-slate-700">이재명 이사</p>
+                            <a href="tel:01094437881" class="text-sm text-blue-600 font-bold">010-9443-7881</a>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border-2 border-teal-400 flex flex-col items-center justify-center">
+                        <h4 class="font-bold text-slate-900 mb-2">담당 교수님</h4>
+                        <div class="text-center">
+                            <p class="font-medium text-slate-700">장경호 교수님</p>
+                            <a href="tel:01092369621" class="text-sm text-blue-600 font-bold">010-9236-9621</a>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h4 class="font-bold text-blue-600 mb-2">주 싱가포르 대사관</h4>
+                        <p class="text-slate-700">47 Scotts Road</p>
+                        <a href="tel:+6562561188" class="text-sm text-blue-600">+65-6256-1188</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="container mx-auto px-4 text-center">
+            <div class="mb-6 flex justify-center">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker Footer Logo" class="h-10 md:h-12 w-auto opacity-80 hover:opacity-100 transition-opacity">
+            </div>
+            <p class="mb-2 font-medium text-slate-300">성공적인 탐방이 되도록 투어메이커가 최선을 다해 지원하겠습니다.</p>
+            <p class="text-sm text-slate-600">&copy; 2026 Tourmaker. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Video Play Logic
+        function playVideo(element, videoId) {
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+            iframe.title = "YouTube Video";
+            iframe.className = "w-full h-full";
+            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+            iframe.allowFullscreen = true;
+            
+            // Clear current content and add iframe
+            element.innerHTML = '';
+            element.appendChild(iframe);
+            element.classList.remove('cursor-pointer', 'group');
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            // 0. D-Day Counter
+            const dDayBadge = document.getElementById('d-day-badge');
+            const targetDate = new Date('2026-02-19T00:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+            const days = Math.ceil(distance / (1000 * 60 * 60 * 24));
+            
+            if (days > 0) {
+                dDayBadge.innerText = `D-${days}`;
+            } else if (days === 0) {
+                dDayBadge.innerText = `D-Day (출발)`;
+                dDayBadge.classList.replace('bg-teal-600', 'bg-red-600');
+            } else {
+                const tripDay = Math.abs(days) + 1;
+                dDayBadge.innerText = `여행 ${tripDay}일차`;
+                dDayBadge.classList.replace('bg-teal-600', 'bg-green-600');
+            }
+
+            // 1. My Yellow Note (Auto-save)
+            const memoArea = document.getElementById('travel-memo');
+            const saveStatus = document.getElementById('save-status');
+            const savedMemo = localStorage.getItem('tourmaker_sg_memo_v1');
+            if (savedMemo) memoArea.value = savedMemo;
+
+            memoArea.addEventListener('input', function() {
+                localStorage.setItem('tourmaker_sg_memo_v1', this.value);
+                saveStatus.innerText = "저장됨 " + new Date().toLocaleTimeString();
+                saveStatus.classList.add('text-green-600');
+                setTimeout(() => saveStatus.classList.remove('text-green-600'), 1000);
+            });
+
+            // 2. Navigation Scroll Spy
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active', 'text-teal-600', 'border-teal-600');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active', 'text-teal-600', 'border-teal-600');
+                            }
+                        });
+                    }
+                });
+            }, { threshold: 0.15 });
+            sections.forEach(section => observer.observe(section));
+            
+            // 3. Schedule Data
+            const scheduleData = {
+                day1: {
+                    title: 'DAY 1: 2월 19일 (목) - 출국 및 싱가포르 도착',
+                    items: [
+                        { time: '13:20', desc: '<span class="text-red-600 font-bold">인천공항 T1 집합 (A~C 카운터)</span>', icon: '🚩' },
+                        { time: '16:20', desc: '인천 출발 (OZ751)', icon: '✈️' },
+                        { time: '21:55', desc: '싱가포르 창이공항 도착', icon: '🛬' },
+                        { time: '23:00', desc: '가이드 미팅 후 호텔 이동', icon: '🚌' },
+                        { time: '숙박', desc: '머큐어 스티븐스 / 오키드 호텔 또는 동급 (4성)', icon: '🏨' },
+                    ]
+                },
+                day2: {
+                    title: 'DAY 2: 2월 20일 (금) - 자연과 도시의 조화',
+                    items: [
+                        { time: '오전', desc: '호텔 조식 후 이동', icon: '🥐' },
+                        { time: '오전', desc: '<strong class="text-green-700">버드 파라다이스 (Bird Paradise)</strong><br><span class="text-sm">Wings of World 쇼 관람</span>', icon: '🦜' },
+                        { time: '중식', desc: '<strong class="text-slate-800">송파 바쿠테 (미슐랭 빕구르망)</strong>', icon: '🍲' },
+                        { time: '오후', desc: '머라이언 공원 & 에스플러네이드(외관) 관광', icon: '🦁' },
+                        { time: '오후', desc: '<strong class="text-blue-700">마리나베이샌즈 스카이파크</strong> 전망대', icon: '🏙️' },
+                        { time: '석식', desc: '고기 뷔페', icon: '🍖' },
+                        { time: '야간', desc: '<strong class="text-purple-700">가든스 바이 더 베이</strong><br><span class="text-sm">클라우드 포레스트/플라워 돔 + 가든 랩소디 쇼</span>', icon: '✨' },
+                    ]
+                },
+                day3: {
+                    title: 'DAY 3: 2월 21일 (토) - 기업 탐방 및 센토사',
+                    items: [
+                        { time: '오전', desc: '호텔 조식 후 이동', icon: '🥐' },
+                        { time: '10:00', desc: '<strong class="text-blue-800">[기업탐방] Autodesk Singapore</strong> (예정)', icon: '💻' },
+                        { time: '중식', desc: '한식', icon: '🍚' },
+                        { time: '오후', desc: '<strong class="text-orange-600">센토사(Sentosa) 섬 투어</strong><br><span class="text-sm">케이블카 입도 + 실로소 비치</span>', icon: '🚡' },
+                        { time: '액티비티', desc: '<strong class="text-orange-600">스카이라인 루지 (2회)</strong> 탑승', icon: '🏎️' },
+                        { time: '석식', desc: '페라나칸 (현지식)', icon: '🍛' },
+                        { time: '야간', desc: '마리나베이 스펙트라 레이저 쇼 관람', icon: '🎆' },
+                    ]
+                },
+                day4: {
+                    title: 'DAY 4: 2월 22일 (일) - 대학 탐방 및 문화 체험',
+                    items: [
+                        { time: '오전', desc: '호텔 조식 후 이동', icon: '🥐' },
+                        { time: '오전', desc: '<strong class="text-orange-800">[대학탐방] NUS 싱가포르 국립대</strong><br><span class="text-sm">재학생 가이드 캠퍼스 투어</span>', icon: '🎓' },
+                        { time: '오후', desc: '보타닉 가든 (UNESCO 유산) 산책', icon: '🌿' },
+                        { time: '중식', desc: '스팀보트 (샤브샤브)', icon: '🍲' },
+                        { time: '오후', desc: '오차드로드, 아랍스트리트, 하지레인 탐방', icon: '🛍️' },
+                        { time: '석식', desc: '<strong class="text-red-700">칠리크랩 (싱가포르 명물)</strong>', icon: '🦀' },
+                        { time: '야간', desc: '리버보트 탑승 & 쥬얼창이(Jewel Changi) 관람', icon: '🛥️' },
+                        { time: '23:10', desc: '싱가포르 출발 (OZ752)', icon: '✈️' },
+                    ]
+                },
+                day5: {
+                    title: 'DAY 5: 2월 23일 (월) - 귀국',
+                    items: [
+                        { time: '06:50', desc: '인천국제공항 도착 및 해산', icon: '🏠' },
+                    ]
+                }
+            };
+
+            // 4. Render Schedule Tabs
+            const tabsContainer = document.getElementById('tabs-content');
+            const tabButtons = document.querySelectorAll('.tab-btn');
+
+            function renderTabContent(day) {
+                const data = scheduleData[day];
+                let content = `<div class="animate-fade-in"><h3 class="text-2xl font-bold mb-8 text-slate-800 border-b pb-4">${data.title}</h3><ul class="space-y-6">`;
+                data.items.forEach(item => {
+                    content += `
+                        <li class="flex items-start group">
+                            <span class="text-3xl mr-5 group-hover:scale-110 transition-transform">${item.icon}</span>
+                            <div>
+                                <span class="inline-block bg-teal-50 text-teal-700 text-xs font-bold px-2 py-1 rounded mb-1 border border-teal-100">${item.time}</span>
+                                <p class="text-slate-700 text-lg leading-relaxed">${item.desc}</p>
+                            </div>
+                        </li>`;
+                });
+                content += '</ul></div>';
+                tabsContainer.innerHTML = content;
+            }
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    tabButtons.forEach(btn => btn.classList.remove('active', 'bg-teal-600', 'text-white'));
+                    button.classList.add('active'); 
+                    renderTabContent(button.dataset.tab);
+                });
+            });
+            renderTabContent('day1');
+
+            // 5. Checklist Logic
+            const checklistContainer = document.getElementById('checklist-container');
+            const checklistItems = [
+                { id: 'sg_card', text: 'SG 입국신고서 (출발 3일전 필)' },
+                { id: 'passport', text: '여권 (만료일 6개월 이상)' },
+                { id: 'adapter', text: '멀티 어댑터 (3구 Type G)' },
+                { id: 'umbrella', text: '우산/우비 (스콜 대비)' },
+                { id: 'clothes', text: '여름옷 + 얇은 겉옷 (에어컨)' },
+                { id: 'money', text: '환전 (싱가포르 달러 SGD)' },
+                { id: 'card', text: '해외결제 카드 (트래블월렛 등)' },
+                { id: 'esim', text: '유심/로밍 신청' },
+                { id: 'ticket', text: 'E-티켓/바우처 저장' },
+                { id: 'meds', text: '개인 상비약 (소화제/진통제)' }
+            ];
+
+            checklistItems.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'flex items-center p-3 bg-white rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors shadow-sm';
+                div.innerHTML = `
+                    <input type="checkbox" id="${item.id}" class="h-5 w-5 text-teal-600 rounded border-gray-300 focus:ring-teal-500 cursor-pointer">
+                    <label for="${item.id}" class="ml-3 text-slate-700 font-medium cursor-pointer flex-grow select-none">${item.text}</label>
+                `;
+                checklistContainer.appendChild(div);
+                
+                const checkbox = div.querySelector('input');
+                checkbox.checked = localStorage.getItem('tourmaker_sg_check_' + item.id) === 'true';
+                checkbox.addEventListener('change', (e) => localStorage.setItem('tourmaker_sg_check_' + item.id, e.target.checked));
+            });
+
+            window.resetChecklist = function() {
+                if(confirm('체크리스트를 초기화 하시겠습니까?')) {
+                    checklistItems.forEach(item => {
+                        localStorage.removeItem('tourmaker_sg_check_' + item.id);
+                        document.getElementById(item.id).checked = false;
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>
